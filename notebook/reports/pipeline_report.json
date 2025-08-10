@@ -1,0 +1,124 @@
+{
+  "pipeline_config": {
+    "pipeline": {
+      "cpu_settings": {
+        "num_workers": 4,
+        "batch_size_train": 16,
+        "batch_size_val": 32,
+        "prefetch_factor": 2,
+        "persistent_workers": true,
+        "pin_memory": false
+      },
+      "memory": {
+        "max_memory_gb": 4,
+        "cache_preprocessed": false,
+        "garbage_collection_frequency": 100,
+        "use_memory_mapping": false,
+        "dynamic_batch_sizing": true
+      },
+      "data_loading": {
+        "shuffle_train": true,
+        "drop_last": true,
+        "timeout": 30,
+        "prefetch_buffer_size": 2
+      },
+      "class_balance": {
+        "method": "weighted_sampling",
+        "weights": null
+      },
+      "monitoring": {
+        "log_memory_usage": true,
+        "log_loading_time": true,
+        "save_sample_batches": true,
+        "benchmark_frequency": 100
+      },
+      "distributed": {
+        "enabled": false,
+        "backend": "nccl",
+        "find_unused_parameters": false
+      },
+      "error_handling": {
+        "max_retries": 3,
+        "retry_delay": 1.0,
+        "fallback_batch_size": 8,
+        "skip_corrupted_images": true
+      }
+    },
+    "environments": {
+      "development": {
+        "pipeline": {
+          "cpu_settings": {
+            "num_workers": 2,
+            "batch_size_train": 8
+          },
+          "memory": {
+            "max_memory_gb": 2
+          },
+          "monitoring": {
+            "log_loading_time": true
+          }
+        }
+      },
+      "production": {
+        "pipeline": {
+          "cpu_settings": {
+            "num_workers": 8,
+            "batch_size_train": 32
+          },
+          "memory": {
+            "max_memory_gb": 16,
+            "cache_preprocessed": true
+          },
+          "monitoring": {
+            "log_loading_time": false
+          }
+        }
+      }
+    }
+  },
+  "system_info": {
+    "cpu_count": 12,
+    "memory_gb": 15.730339050292969,
+    "python_version": "2.7.1+cpu"
+  },
+  "dataset_stats": {
+    "train": {
+      "num_samples": 5216,
+      "batch_size": 8,
+      "num_batches": 652,
+      "class_distribution": {
+        "NORMAL": 1341,
+        "PNEUMONIA": 3875
+      }
+    },
+    "val": {
+      "num_samples": 16,
+      "batch_size": 8,
+      "num_batches": 2,
+      "class_distribution": {
+        "NORMAL": 8,
+        "PNEUMONIA": 8
+      }
+    }
+  },
+  "performance_benchmarks": {
+    "train": {
+      "avg_batch_time": 0.0,
+      "std_batch_time": 0.0,
+      "min_batch_time": 0.0,
+      "max_batch_time": 0.0,
+      "avg_memory_mb": 427.24765625,
+      "max_memory_mb": 427.25390625,
+      "samples_per_second": Infinity
+    },
+    "val": {
+      "avg_batch_time": 0.0,
+      "std_batch_time": 0.0,
+      "min_batch_time": 0.0,
+      "max_batch_time": 0.0,
+      "avg_memory_mb": 427.3203125,
+      "max_memory_mb": 427.32421875,
+      "samples_per_second": Infinity
+    }
+  }
+}

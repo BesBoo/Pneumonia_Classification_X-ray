@@ -1,0 +1,63 @@
+augmentation:
+  # Basic geometric augmentations
+  rotation:
+    enabled: true
+    angle_range: [-15, 15]  # Medical images shouldn't rotate too much
+    probability: 0.5
+  
+  horizontal_flip:
+    enabled: true
+    probability: 0.3  # Be careful with anatomical correctness
+  
+  vertical_flip:
+    enabled: false  # Usually not appropriate for chest X-rays
+    
+  zoom:
+    enabled: true
+    zoom_range: [0.85, 1.15]
+    probability: 0.4
+  
+  translation:
+    enabled: true
+    width_shift_range: 0.1
+    height_shift_range: 0.1
+    probability: 0.4
+  
+  # Medical-specific augmentations
+  brightness:
+    enabled: true
+    brightness_range: [0.8, 1.2]
+    probability: 0.6
+  
+  contrast:
+    enabled: true
+    contrast_range: [0.8, 1.2]
+    probability: 0.6
+  
+  gamma_correction:
+    enabled: true
+    gamma_range: [1.0, 1.5]
+    probability: 0.4
+  
+  gaussian_noise:
+    enabled: true
+    noise_std: 0.01
+    probability: 0.3
+  
+  # Advanced augmentations
+  elastic_deformation:
+    enabled: false  # Computationally expensive
+    alpha: 1
+    sigma: 50
+    probability: 0.2
+  
+  cutout:
+    enabled: true
+    max_holes: 2
+    max_size: 32
+    probability: 0.3
+
+cpu_settings:
+  batch_size: 16
+  num_workers: 2  # For CPU processing
+  cache_augmented: false  # Don't cache on CPU due to memory

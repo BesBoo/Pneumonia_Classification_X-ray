@@ -1,0 +1,110 @@
+{
+  "class_mapping": {
+    "0": "NORMAL",
+    "1": "PNEUMONIA"
+  },
+  "overall_metrics": {
+    "accuracy": 0.8237179487179487,
+    "precision": 0.78,
+    "recall": 1.0,
+    "f1_score": 0.8764044943820225,
+    "roc_auc": 0.9611768573307035,
+    "pr_auc": 0.9743661248707642,
+    "brier_score": 0.12848462099586813
+  },
+  "confidence_intervals": {
+    "accuracy": {
+      "lower": 0.7932692307692307,
+      "upper": 0.8541666666666666,
+      "mean": 0.8242836538461538,
+      "std": 0.015377802227356432
+    },
+    "precision": {
+      "lower": 0.7448369301059591,
+      "upper": 0.817822966507177,
+      "mean": 0.7808491573291314,
+      "std": 0.018873740921553993
+    },
+    "recall": {
+      "lower": 1.0,
+      "upper": 1.0,
+      "mean": 1.0,
+      "std": 0.0
+    },
+    "f1_score": {
+      "lower": 0.8537610737254567,
+      "upper": 0.89978285077951,
+      "mean": 0.87681399017458,
+      "std": 0.011915200204341793
+    },
+    "roc_auc": {
+      "lower": 0.9470040608654181,
+      "upper": 0.9735177256619711,
+      "mean": 0.9609503900842964,
+      "std": 0.007000350262288213
+    },
+    "pr_auc": {
+      "lower": 0.9616218899658189,
+      "upper": 0.984696499338297,
+      "mean": 0.9742805705138043,
+      "std": 0.005925340515767477
+    }
+  },
+  "per_class_metrics": {
+    "NORMAL": {
+      "precision": 1.0,
+      "recall": 0.5299145299145299,
+      "f1_score": 0.6927374301675978,
+      "roc_auc": 0.9611768573307035,
+      "pr_auc": 0.9457966537402382,
+      "support": 234
+    },
+    "PNEUMONIA": {
+      "precision": 0.78,
+      "recall": 1.0,
+      "f1_score": 0.8764044943820225,
+      "roc_auc": 0.9611768573307035,
+      "pr_auc": 0.9743661248707642,
+      "support": 390
+    }
+  },
+  "calibration": {
+    "brier_score": 0.12848462099586813,
+    "mean_predicted_values": [
+      0.04736246143778165,
+      0.15379698985609516,
+      0.2302882420745763,
+      0.3560487851500511,
+      0.4412979216952073,
+      0.5406362958576368,
+      0.6513199676638064,
+      0.7498906336047433,
+      0.8640565330331976,
+      0.979937949438685
+    ],
+    "fraction_of_positives": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.21739130434782608,
+      0.13043478260869565,
+      0.22727272727272727,
+      0.4772727272727273,
+      0.9175257731958762
+    ]
+  },
+  "statistical_tests": {
+    "ks_test": {
+      "statistic": 0.7863247863247863,
+      "p_value": 1.461022481701702e-90,
+      "interpretation": "Significant difference in probability distributions"
+    }
+  },
+  "model_info": {
+    "model_path": "\\NCKH\\Do_an\\models\\experiment_conservative\\best_model_comprehensive.keras",
+    "history_path": "\\NCKH\\Do_an\\models\\experiment_conservative\\training_history.json"
+  },
+  "evaluation_timestamp": "2025-08-10 16:46:35"
+}

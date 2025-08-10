@@ -1,0 +1,72 @@
+pipeline:
+  # CPU optimization settings
+  cpu_settings:
+    num_workers: 4  # Number of CPU cores to use
+    batch_size_train: 16  # Smaller batches for CPU
+    batch_size_val: 32
+    prefetch_factor: 2
+    persistent_workers: true
+    pin_memory: false  # False for CPU-only training
+  
+  # Memory management
+  memory:
+    max_memory_gb: 4
+    cache_preprocessed: false  # Don't cache on limited memory
+    garbage_collection_frequency: 100  # Every N batches
+    use_memory_mapping: false  # Enable for very large datasets
+    dynamic_batch_sizing: true
+  
+  # Data loading settings
+  data_loading:
+    shuffle_train: true
+    drop_last: true  # For consistent batch sizes
+    timeout: 30  # Seconds
+    prefetch_buffer_size: 2
+  
+  # Class imbalance handling
+  class_balance:
+    method: "weighted_sampling"  # "weighted_sampling", "oversampling", "class_weights"
+    weights: null  # Auto-calculate if null
+  
+  # Monitoring
+  monitoring:
+    log_memory_usage: true
+    log_loading_time: true
+    save_sample_batches: true
+    benchmark_frequency: 100  # Every N epochs
+  
+  # Distributed training
+  distributed:
+    enabled: false
+    backend: "nccl"  # nccl for GPU, gloo for CPU
+    find_unused_parameters: false
+  
+  # Error handling
+  error_handling:
+    max_retries: 3
+    retry_delay: 1.0
+    fallback_batch_size: 8
+    skip_corrupted_images: true
+
+# Environment-specific configurations
+environments:
+  development:
+    pipeline:
+      cpu_settings:
+        num_workers: 2
+        batch_size_train: 8
+      memory:
+        max_memory_gb: 2
+      monitoring:
+        log_loading_time: true
+  
+  production:
+    pipeline:
+      cpu_settings:
+        num_workers: 8
+        batch_size_train: 32
+      memory:
+        max_memory_gb: 16
+        cache_preprocessed: true
+      monitoring:
+        log_loading_time: false

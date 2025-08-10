@@ -1,0 +1,54 @@
+================================================================================
+DETAILED MODEL EVALUATION REPORT
+================================================================================
+Generated: 2025-08-01 19:26:30
+
+MODEL PERFORMANCE COMPARISON
+----------------------------------------
+Metric         Pretrained     Fine-tuned     
+---------------------------------------------
+ACCURACY       0.6474         0.7788         
+PRECISION      0.6398         0.7423         
+RECALL         0.9974         0.9897         
+F1_SCORE       0.7796         0.8484         
+ROC_AUC        0.9175         0.9425         
+PR_AUC         0.9473         0.9634         
+
+================================================================================
+DETAILED ANALYSIS
+================================================================================
+
+MODEL: Pretrained
+------------------------------
+Accuracy: 0.6474
+Precision: 0.6398
+Recall: 0.9974
+F1-Score: 0.7796
+ROC AUC: 0.9175
+PR AUC: 0.9473
+Inference Time: 53.91s
+Model Size: 39.93MB
+Trainable Parameters: 7,333,697
+Confusion Matrix:
+  True Negative: 15, False Positive: 219
+  False Negative: 1, True Positive: 389
+
+MODEL: Fine-tuned
+------------------------------
+Accuracy: 0.7788
+Precision: 0.7423
+Recall: 0.9897
+F1-Score: 0.8484
+ROC AUC: 0.9425
+PR AUC: 0.9634
+Inference Time: 55.89s
+Model Size: 43.94MB
+Trainable Parameters: 7,333,697
+Confusion Matrix:
+  True Negative: 100, False Positive: 134
+  False Negative: 4, True Positive: 386
+
+RECOMMENDATION
+------------------------------
+Best performing model: Fine-tuned
+Best ROC AUC: 0.9425

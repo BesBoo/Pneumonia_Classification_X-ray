@@ -1,0 +1,9 @@
+tensorflow>=2.9
+numpy
+scikit-learn
+opencv-python
+matplotlib
+keras==2.13.1
+pillow==10.2.0
+seaborn==0.13.2
+scikit-image==0.22.0

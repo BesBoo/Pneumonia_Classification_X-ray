@@ -1,0 +1,19 @@
+image_processing:
+  target_sizes: [224, 256]  # Common sizes for CNN
+  normalization_methods:
+    imagenet:
+      mean: [0.485, 0.456, 0.406]
+      std: [0.229, 0.224, 0.225]
+    custom:
+      calculate_from_data: true
+    minmax:
+      range: [0, 1]
+  
+  resize_method: "bilinear"  # bilinear, bicubic
+  maintain_aspect_ratio: true
+  padding_color: [0, 0, 0]  # Black padding
+  
+cpu_optimization:
+  batch_size: 32  # Smaller batches for CPU
+  num_workers: 4  # CPU cores to use
+  memory_limit_gb: 4

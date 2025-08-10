@@ -1,0 +1,5 @@
+Experiment,Epochs,Batch Size,Overall F1,Overall AUC,Best Class,Best Class F1,Reliability
+large_batch,25,64,0.903,0.967,PNEUMONIA,0.903,0.918
+conservative,40,32,0.876,0.961,PNEUMONIA,0.876,0.895
+baseline,12,48,0.826,0.957,PNEUMONIA,0.826,0.856
+extended,30,48,0.823,0.953,PNEUMONIA,0.823,0.854
